@@ -181,6 +181,8 @@ font-family:"Cairo",sans-serif;
 
 html{scroll-behavior:smooth}
 
+img,iframe,video{max-width:100%;height:auto}
+
 body{
 background:var(--bg);
 color:var(--text);
@@ -718,18 +720,308 @@ cursor:pointer;
 }
 
 @media(max-width:768px){
-header{padding:12px}
-.header-actions{width:100%}
-.header-actions .btn{flex:1;text-align:center}
-.container{padding:25px 13px}
-.booking-form{grid-template-columns:1fr}
-.form-group.full-width{grid-column:auto}
-.location-split{grid-template-columns:1fr}
-.form-wrapper{padding:23px 15px}
-.hero{padding:35px 14px}
-.hero-lead{text-align:right;font-size:15px}
-.section-head h2{font-size:23px}
+html,body{
+width:100%;
+max-width:100%;
+overflow-x:hidden;
 }
+
+header{
+width:100%;
+padding:12px;
+gap:10px;
+}
+
+.brand-box{
+width:100%;
+}
+
+.header-actions{
+width:100%;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:7px;
+}
+
+.header-actions .btn{
+min-width:0;
+width:100%;
+padding:10px 5px;
+text-align:center;
+font-size:12px;
+white-space:nowrap;
+}
+
+.container{
+width:100%;
+max-width:100%;
+padding:22px 12px;
+}
+
+.hero{
+width:100%;
+padding:32px 13px;
+}
+
+.hero-inner{
+width:100%;
+max-width:100%;
+}
+
+.hero-lead{
+width:100%;
+text-align:right;
+font-size:15px;
+line-height:1.9;
+overflow-wrap:anywhere;
+}
+
+.highlights-strip,
+.appliances-grid,
+.workflow-grid{
+grid-template-columns:minmax(0,1fr);
+}
+
+.appliance-card{
+width:100%;
+min-width:0;
+min-height:0;
+padding:18px;
+}
+
+.appliance-card p,
+.fault-box,
+.fault-box li{
+overflow-wrap:anywhere;
+word-break:normal;
+}
+
+.fault-box{
+font-size:14px;
+}
+
+.table-wrap{
+width:100%;
+max-width:100%;
+overflow-x:auto;
+-webkit-overflow-scrolling:touch;
+}
+
+.codes-table{
+min-width:680px;
+}
+
+.booking-form{
+grid-template-columns:minmax(0,1fr);
+}
+
+.form-group,
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+min-width:0;
+}
+
+.form-group.full-width{
+grid-column:auto;
+}
+
+.location-split{
+grid-template-columns:minmax(0,1fr);
+}
+
+.map-box,
+.map-box iframe{
+width:100%;
+max-width:100%;
+}
+
+.form-wrapper{
+width:100%;
+padding:22px 14px;
+}
+
+.section-head h2{
+font-size:22px;
+line-height:1.5;
+}
+
+.intro-article,
+.codes-section,
+.workflow-band,
+.coverage-panel,
+.service-info-card,
+.privacy-box{
+padding:18px 14px;
+}
+
+.zones-wrap{
+padding-right:0;
+}
+
+.mobile-bar{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;
+padding:8px;
+}
+
+.mobile-bar a{
+min-width:0;
+padding:10px 6px;
+font-size:13px;
+}
+
+/* Keep the fixed contact bar from covering the final page content. */
+body{
+padding-bottom:68px;
+}
+}
+
+/* FINAL MOBILE OVERFLOW REPAIR */
+@media screen and (max-width: 768px) {
+  html {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  body, body * {
+    box-sizing: border-box !important;
+  }
+
+  body > *,
+  header,
+  main,
+  footer,
+  section,
+  article,
+  .container,
+  .hero,
+  .hero-inner,
+  .intro-article,
+  .codes-section,
+  .workflow-band,
+  .coverage-panel,
+  .service-info-card,
+  .privacy-box,
+  .form-wrapper,
+  .faq-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .intro-article,
+  .codes-section,
+  .workflow-band,
+  .coverage-panel,
+  .service-info-card,
+  .privacy-box {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .intro-article *,
+  .hero *,
+  .appliance-card *,
+  .coverage-panel *,
+  .service-info-card *,
+  .faq-section * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .appliances-grid,
+  .highlights-strip,
+  .workflow-grid,
+  .booking-form,
+  .location-split {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .appliance-card,
+  .highlight-box,
+  .workflow-step,
+  .form-group {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .header-actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .header-actions .btn {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+  }
+
+  .table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .codes-table {
+    width: 680px !important;
+    min-width: 680px !important;
+    max-width: none !important;
+  }
+
+  iframe,
+  img,
+  video {
+    max-width: 100% !important;
+  }
+
+  .map-box,
+  .map-box iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .mobile-bar {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body {
+    padding-bottom: 76px !important;
+  }
+}
+
 </style>
 </head>
 
